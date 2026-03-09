@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Genocide — Something Left To Feel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #cc2200;
+      --red-glow: rgba(200, 30, 0, 0.35);
+      --bg: #080808;
+      --text: #b8b8b8;
+      --dim: #404040;
+      --pale: #d8d8d8;
+    }
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IM Fell English', serif;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,0.07) 3px,
+    rgba(0,0,0,0.07) 4px
+  );
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+}
+
+.inner {
+  max-width: 580px;
+  width: 100%;
+}
+
+.back {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: var(--dim);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 72px;
+  letter-spacing: 1.5px;
+  transition: color 0.25s;
+}
+
+.back .heart {
+  color: var(--red);
+  display: inline-block;
+  transform: rotate(180deg);
+  font-style: normal;
+  transition: transform 0.3s;
+}
+
+.back:hover { color: #888; }
+.back:hover .heart { transform: rotate(180deg) scale(1.4); }
+
+.header { margin-bottom: 56px; }
+
+.title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--red);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 30px var(--red-glow),
+    0 0 60px rgba(200,30,0,0.15);
+  margin-bottom: 14px;
+  animation: flicker 8s infinite;
+}
+
+.collection {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--dim);
+  letter-spacing: 2px;
+}
+
+.poem { width: 100%; }
+
+.stanza {
+  margin-bottom: 2.8em;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rise 1s ease forwards;
+}
+
+.stanza:nth-child(1) { animation-delay: 0.4s; }
+.stanza:nth-child(2) { animation-delay: 0.9s; }
+.stanza:nth-child(3) { animation-delay: 1.4s; }
+.stanza:nth-child(4) { animation-delay: 1.9s; }
+
+.stanza p {
+  font-size: 1.08rem;
+  line-height: 2.1;
+  color: var(--text);
+}
+
+.stanza.final p { color: var(--pale); }
+
+.guilt {
+  color: var(--red);
+  font-style: italic;
+  text-shadow: 0 0 12px var(--red-glow);
+}
+
+.rule {
+  width: 32px;
+  height: 1px;
+  background: var(--red);
+  opacity: 0.25;
+  margin: 52px 0;
+}
+
+.echo {
+  opacity: 0;
+  animation: rise 1.2s 2.8s ease forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.echo-line {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6.5px;
+  color: var(--dim);
+  letter-spacing: 2px;
+}
+
+.echo-line.red {
+  color: var(--red);
+  opacity: 0.6;
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flicker {
+  0%,89%,100% { opacity: 1; }
+  90%  { opacity: 0.8; }
+  91%  { opacity: 1; }
+  93%  { opacity: 0.5; }
+  94%  { opacity: 1; }
+}
+
+
+  </style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<div class="page">
+  <div class="inner">
+
+
+<a href="https://chimoboss12.github.io/home" class="back">
+  <span class="heart">&#9829;</span> return home
+</a>
+
+<div class="header">
+  <div class="title">Genocide</div>
+  <div class="collection">Something Left To Feel &mdash; Undertale</div>
+</div>
+
+<div class="poem">
+
+  <div class="stanza">
+    <p>But sometimes it stops</p>
+    <p>And looks at the mirror,</p>
+    <p>It&rsquo;s simple plane returning an empty gaze</p>
+    <p>Questioning why</p>
+    <p>Despite everything</p>
+    <p>It is still itself.</p>
+  </div>
+
+  <div class="stanza">
+    <p>I feel no empathy towards them.</p>
+    <p>I feel no grief</p>
+    <p>As they writhe beneath the ground.</p>
+    <p>I merely watch</p>
+    <p>My eyes following patiently</p>
+    <p>As they act out their roles to my accord.</p>
+  </div>
+
+  <div class="stanza">
+    <p>And of course</p>
+    <p>My despondent vessel</p>
+    <p>Acts in my will</p>
+    <p>With only heartless precision,</p>
+    <p>Reflected</p>
+    <p>In its vacant disposition.</p>
+  </div>
+
+  <div class="stanza final">
+    <p>I can only ask why, then,</p>
+    <p>Why</p>
+    <p>It leaves me wrought with guilt</p>
+    <p>Questioning why</p>
+    <p>Despite everything</p>
+    <p><span class="guilt">It is still me.</span></p>
+  </div>
+
+</div>
+
+<div class="rule"></div>
+
+<div class="echo">
+  <div class="echo-line">Despite everything . . .</div>
+  <div class="echo-line red">. . . it&rsquo;s still you.</div>
+</div>
+
+
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COUNT = 80;
+  const particles = Array.from({ length: COUNT }, (_, i) => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.5 + 0.3,
+    speed: Math.random() * 0.35 + 0.08,
+    drift: (Math.random() - 0.5) * 0.25,
+    alpha: Math.random() * 0.18 + 0.03,
+    red: i < COUNT * 0.18,
+    pulse: Math.random() * Math.PI * 2,
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const t = performance.now() * 0.001;
+
+    for (const p of particles) {
+      p.pulse += 0.012;
+      const a = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.red ? `rgba(200,20,0,1)` : `rgba(80,80,80,1)`;
+      ctx.fill();
+
+      p.y += p.speed;
+      p.x += p.drift + Math.sin(t * 0.4 + p.pulse) * 0.1;
+
+      if (p.y > canvas.height + 4) { p.y = -4; p.x = Math.random() * canvas.width; }
+      if (p.x < -4) p.x = canvas.width + 4;
+      if (p.x > canvas.width + 4) p.x = -4;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+</script>
+
+</body>
+</html>
